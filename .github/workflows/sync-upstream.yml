@@ -1,0 +1,20 @@
+# Keeps this fork's main branch up to date with bradautomates/claude-video.
+# shortcut: GITHUB_TOKEN can't push upstream changes to .github/workflows; if a sync fails for that, click "Sync fork" on GitHub.
+name: Sync from upstream
+
+on:
+  schedule:
+    - cron: "0 6 * * *" # daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    if: github.repository != 'bradautomates/claude-video'
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh repo sync "$GITHUB_REPOSITORY" --branch main
+        env:
+          GH_TOKEN: ${{ github.token }}
